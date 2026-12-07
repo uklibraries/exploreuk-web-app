@@ -146,7 +146,7 @@ class ExploreUK
         }
         $pieces = [];
         $pieces[] = 'fq=' . urlencode("parent_id_s:$parent");
-        $pieces[] = 'fq=' . urlencode("object_type_s:page");
+        $pieces[] = 'fq=' . urlencode("(object_type_s:image OR object_type_s:page)");
         $pieces[] = 'wt=json';
         $pieces[] = 'fl=' . urlencode('id,reference_image_url_s,reference_image_width_s,reference_image_height_s');
         $pieces[] = 'rows=10000';
@@ -364,17 +364,18 @@ class ExploreUK
         $metadata['page_description'] = $metadata['page_title'];
 
         $pages = $this->pages($id);
-        if ($pages) {
-            $search_host = $this->path("/catalog/$id/find");
-            $images_base_url = $this->assetPath('BookReader/images/');
-
-            $metadata['script'] = [
-                'json' => json_encode($pages),
-                'search_host' => json_encode($search_host),
-                'imagesBaseURL' => json_encode($images_base_url),
-                'query' => json_encode($metadata['query']->q('q')),
-            ];
+        if (!$pages) {
+            $pages = [];
         }
+        $search_host = $this->path("/catalog/$id/find");
+        $images_base_url = $this->assetPath('BookReader/images/');
+
+        $metadata['script'] = [
+            'json' => json_encode($pages),
+            'search_host' => json_encode($search_host),
+            'imagesBaseURL' => json_encode($images_base_url),
+            'query' => json_encode($metadata['query']->q('q')),
+        ];
 
         $view = new View($metadata, 'paged', $this->config);
         $view->render();
