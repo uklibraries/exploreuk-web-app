@@ -21,7 +21,7 @@ require-env:
 	@test -f .env.dev || { echo ".env.dev not found - run 'make env' to create one"; exit 1; }
 
 dev: require-env ## Start development environment
-	docker compose up -d
+	docker compose up -d --build
 
 dev-fa: require-env ## Start development environment with findingaid application (requires FA_IMAGE=IMAGE_LOCATION environment variable)
 	docker compose --profile with_fa up -d
