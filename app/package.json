@@ -1,8 +1,9 @@
 {
+  "type": "module",
   "devDependencies": {
     "lightningcss": "^1.33.0"
   },
   "scripts": {
-    "minify-css": "node exe/minify-css.mjs"
+    "minify-css": "node exe/minify-css.js"
   }
 }
