@@ -12,7 +12,7 @@ WORKDIR /app
 COPY ./app/package.json .
 COPY ./app/package-lock.json .
 
-RUN npm install
+RUN npm ci
 
 COPY ./app .
 COPY ./assets/frontpage-assets/shared ./assets/shared
@@ -77,7 +77,7 @@ FROM php:8.3-fpm-alpine AS production
 WORKDIR /app
 
 COPY --from=builder /app .
-RUN rm -rf /app/exe
+RUN rm -rf /app/exe /app/node_modules
 
 WORKDIR /
 COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
