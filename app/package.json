@@ -1,8 +1,8 @@
 {
   "devDependencies": {
-    "lightningcss-cli": "^1.33.0"
+    "lightningcss": "^1.33.0"
   },
   "scripts": {
-    "minify-css": "cd assets/css && lightningcss -o styles.min.css -m styles.css"
+    "minify-css": "node exe/minify-css.mjs"
   }
 }
