@@ -78,6 +78,7 @@ WORKDIR /app
 
 COPY --from=builder /app .
 RUN rm -rf /app/exe /app/node_modules
+COPY ./assets/frontpage-assets/files ./files
 
 WORKDIR /
 COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer

@@ -2,5 +2,5 @@
 .git
 .gitignore
 app/node_modules
+app/files
 assets/frontpage-assets/.git
-assets/frontpage-assets/files
