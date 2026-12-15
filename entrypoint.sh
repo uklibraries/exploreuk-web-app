@@ -7,7 +7,7 @@ umask 002
 
 chmod 755 "$APP_ROOT"
 
-# files/ is bind mounted at runtime, so it is absent wherever no mount is supplied (e.g. CI)
+# files/ is baked into the production image and bind mounted in dev; it is absent in CI
 if [ -d "$APP_ROOT/files" ]; then
     chown -R root:www-data "$APP_ROOT/files"
     find "$APP_ROOT/files" -type d -exec chmod 0775 "{}" \;
