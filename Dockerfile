@@ -1,4 +1,6 @@
-FROM php:8.3-fpm-alpine AS builder
+ARG BASE_PHP_IMAGE=php:8.3-fpm-alpine@sha256:3c1e29896e94d800ede0a373c9aa274c310f53eacf728dfa16be73ce6dcca826
+
+FROM ${BASE_PHP_IMAGE} AS builder
 
 RUN apk add --no-cache \
     bash \
@@ -23,7 +25,7 @@ FROM builder AS css-watcher
 
 RUN apk add --no-cache watchexec
 
-FROM php:8.3-fpm-alpine AS development
+FROM ${BASE_PHP_IMAGE} AS development
 
 RUN apk add --no-cache bash
 
@@ -46,7 +48,7 @@ COPY ./tests /tests
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["php-fpm", "-F"]
 
-FROM php:8.3-fpm-alpine AS ci
+FROM ${BASE_PHP_IMAGE} AS ci
 
 COPY --from=builder /app /app
 
@@ -72,7 +74,7 @@ COPY ./tests /tests
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["php-fpm", "-F"]
 
-FROM php:8.3-fpm-alpine AS production
+FROM ${BASE_PHP_IMAGE} AS production
 
 WORKDIR /app
 
