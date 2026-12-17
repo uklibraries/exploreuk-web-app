@@ -9,9 +9,9 @@ $fc++;
         <ul>
         <?php foreach ($m['active_facets'] as $active) : ?>
             <li>
-                <a aria-label="Remove <?= $active['value_label'] ?> filter" href="<?= $active['remove_link'] ?>">
+                <a aria-label="Remove <?= htmlspecialchars($active['value_label'], ENT_QUOTES, 'UTF-8') ?> filter" href="<?= $active['remove_link'] ?>">
                     <i class="fas fa-times"></i>
-                    <?= $active['field_label'] ?>: <?= $active['value_label'] ?> <span class="facet-count">(<?= $active['count'] ?>)</span>
+                    <?= $active['field_label'] ?>: <?= htmlspecialchars($active['value_label'], ENT_QUOTES, 'UTF-8') ?> <span class="facet-count">(<?= $active['count'] ?>)</span>
                 </a>
             </li>
         <?php endforeach; ?>
